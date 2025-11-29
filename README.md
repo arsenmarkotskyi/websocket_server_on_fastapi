@@ -77,7 +77,7 @@ uvicorn main:app --host 0.0.0.0 --port 8000
 2. **Run the test script** (in another terminal):
 ```bash
 source venv/bin/activate
-python test_websocket.py
+python tests/test_websocket.py
 ```
 
 The script will connect to the WebSocket server and display notifications received every 10 seconds.
@@ -211,7 +211,11 @@ The server implements a sophisticated graceful shutdown mechanism that ensures d
 websocket_server_on_fastapi/
 ├── main.py              # Main FastAPI application with WebSocket endpoint
 ├── requirements.txt     # Python dependencies
-├── test_websocket.py    # Test script for WebSocket connections
+├── tests/               # Test scripts
+│   ├── __init__.py
+│   ├── test_websocket.py    # Test script for WebSocket connections
+│   ├── test_graceful_shutdown.py  # Test script for graceful shutdown
+│   └── verify.py        # Automated verification script
 ├── README.md           # This file
 └── venv/               # Virtual environment (not in git)
 ```

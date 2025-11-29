@@ -95,7 +95,10 @@ async def graceful_shutdown():
     shutdown_timeout = timedelta(minutes=30)
     start_time = datetime.now()
     
-    logger.info(f"Graceful shutdown initiated. Active connections: {manager.get_connection_count()}")
+    logger.info(
+        f"Graceful shutdown initiated. "
+        f"Active connections: {manager.get_connection_count()}"
+    )
     
     # Send shutdown message to all clients
     await manager.broadcast("Server is shutting down. Please disconnect.")
@@ -106,7 +109,10 @@ async def graceful_shutdown():
         remaining = shutdown_timeout - elapsed
         
         if remaining.total_seconds() <= 0:
-            logger.warning(f"Shutdown timeout reached (30 minutes). Forcing shutdown with {manager.get_connection_count()} active connections.")
+            logger.warning(
+                f"Shutdown timeout reached (30 minutes). "
+                f"Forcing shutdown with {manager.get_connection_count()} active connections."
+            )
             break
             
         logger.info(
